@@ -224,14 +224,11 @@ training data. `--bench openve_pp` evaluates all four groups.
 ## Citation
 
 ```bibtex
-@misc{xie2026improvingexpandingvideoediting,
-      title={Improving and Expanding Video Editing Capabilities Without Videos}, 
-      author={Ji Xie and Yanhao Jia and Xiangpeng Yang and Martin Q. Ma and Sihan Xu and Erik Cambria and Louis-Philippe Morency},
-      year={2026},
-      eprint={2611.34941},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2611.34941}, 
+@article{xie2026improving,
+  title={Improving and Expanding Video Editing Capabilities Without Videos},
+  author={Xie, Ji and Jia, Yanhao and Yang, Xiangpeng and Ma, Martin Q and Xu, Sihan and Cambria, Erik and Morency, Louis-Philippe},
+  journal={arXiv preprint arXiv:2611.34941},
+  year={2026}
 }
 
 @misc{he2025openve,
