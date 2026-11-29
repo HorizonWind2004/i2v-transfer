@@ -131,11 +131,31 @@ def test_skip_checkpoint_evaluates_base_weights(backend):
     c.validate()
     assert c.checkpoint_path is None
     pipeline = importlib.import_module(f"i2vt.pipelines.{backend}.configuration_{backend}").pipeline_config(c)
-    # Both pipelines read an empty path as "no I2VT LoRA"; "None" would be a file.
-    assert pipeline.lora_path == ""
     if backend == "videocof":
-        # The VideoCoF editing LoRA is part of the base editor, so a base-weights evaluation still loads it.
-        assert importlib.import_module("i2vt.models.videocof.configuration_videocof").model_config(c).lora_path
+        # The original editing adapter is part of VideoCoF, unlike the I2VT adapter.
+        assert pipeline.lora_path == c.student.lora_path
+        assert pipeline.lora_path.endswith("/VideoCoF/videocof.safetensors")
+        assert pipeline.acceleration_lora_path != pipeline.lora_path
+    else:
+        assert pipeline.lora_path == ""
+
+
+def test_videocof_explicit_checkpoint_still_takes_precedence():
+    c = load_config("videocof")
+    c.run.mode = "eval"
+    c.eval.checkpoint_path = "/runs/custom-i2vt.safetensors"
+    pipeline = importlib.import_module("i2vt.pipelines.videocof.configuration_videocof").pipeline_config(c)
+    assert pipeline.lora_path == "/runs/custom-i2vt.safetensors"
+
+
+def test_videocof_base_requires_original_editing_adapter():
+    c = load_config("videocof")
+    c.run.mode = "eval"
+    c.eval.skip_checkpoint = True
+    c.student.lora_path = None
+    pipeline_config = importlib.import_module("i2vt.pipelines.videocof.configuration_videocof").pipeline_config
+    with pytest.raises(ValueError, match=r"student\.lora_path"):
+        pipeline_config(c)
 
 
 def test_skip_checkpoint_rejected_when_training_writes_one():

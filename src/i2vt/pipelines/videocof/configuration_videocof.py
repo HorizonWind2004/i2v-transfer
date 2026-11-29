@@ -27,6 +27,13 @@ class VideoCoFPipelineConfig(ConfigMixin):
 
 
 def pipeline_config(c, device="cuda:0"):
+    checkpoint = c.checkpoint_path
+    if c.eval.skip_checkpoint:
+        lora_path = c.student.lora_path
+        if not lora_path:
+            raise ValueError("VideoCoF base evaluation requires the original editing adapter in student.lora_path")
+    else:
+        lora_path = str(checkpoint) if checkpoint else ""
     return VideoCoFPipelineConfig(
         acceleration_lora_path=c.eval.inference.kwargs["acceleration_lora_path"],
         component_config_path=str(files("i2vt.vendor.wan").joinpath("config/wan2.1/wan_civitai.yaml")),
@@ -45,5 +52,5 @@ def pipeline_config(c, device="cuda:0"):
         shift=c.eval.inference.kwargs["shift"],
         source_frames=c.eval.inference.source_frames,
         num_inference_steps=c.eval.inference.num_inference_steps,
-        lora_path=str(c.checkpoint_path) if c.checkpoint_path else "",
+        lora_path=lora_path,
     )
