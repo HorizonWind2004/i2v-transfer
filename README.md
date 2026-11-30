@@ -231,14 +231,12 @@ training data. `--bench openve_pp` evaluates all four groups.
   year={2026}
 }
 
-@misc{he2025openve,
-      title={{OpenVE-3M}: A Large-Scale High-Quality Dataset for Instruction-Guided Video Editing},
-      author={Haoyang He and Jie Wang and Jiangning Zhang and Zhucun Xue and Xingyuan Bu and Qiangpeng Yang and Shilei Wen and Lei Xie},
-      year={2025},
-      eprint={2512.07826},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2512.07826}
+@inproceedings{he2025openve,
+  title = {{OpenVE-3M}: A Large-Scale High-Quality Dataset for Instruction-Based Video Editing},
+  author = {He, Haoyang and Wang, Jie and Zhang, Jiangning and Xue, Zhucun and Bu, Xingyuan and Yang, Qiangpeng and Zheng, Min and Xie, Lei},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year = {2026},
+  url = {https://eccv.ecva.net/virtual/2026/poster/3261},
 }
 ```
 
